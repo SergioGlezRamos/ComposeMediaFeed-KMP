@@ -3,6 +3,10 @@ import SwiftUI
 
 @main
 struct iOSApp: App {
+    init() {
+        MainViewControllerKt.startKoin()
+    }
+
     var body: some Scene {
         WindowGroup {
             ComposeView()
