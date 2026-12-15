@@ -1,16 +1,19 @@
 package com.composemediafeed.app
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import com.composemediafeed.core.designsystem.theme.CmfTheme
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.composemediafeed.core.model.ThemeMode
+import org.koin.compose.viewmodel.koinViewModel
 
-/** Punto de entrada común de las dos aplicaciones. */
+/** Punto de entrada común. No pinta nada hasta conocer el tema elegido. */
 @Composable
 fun App() {
-    CmfTheme(darkTheme = isSystemInDarkTheme()) {
-        Surface(Modifier.fillMaxSize()) {}
+    val viewModel = koinViewModel<MainViewModel>()
+    val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+    val systemDark = isSystemInDarkTheme()
+    themeMode?.let { mode ->
+        CmfAppContent(darkTheme = if (mode == ThemeMode.SYSTEM) systemDark else mode == ThemeMode.DARK)
     }
 }
