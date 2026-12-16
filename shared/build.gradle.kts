@@ -52,6 +52,7 @@ kotlin {
             implementation(libs.navigation3.ui)
             api(libs.koin.core)
             implementation(libs.koin.compose.viewmodel)
+            implementation(libs.coil.compose)
             implementation(libs.room3.runtime)
             implementation(libs.sqlite.bundled)
             implementation(libs.datastore.preferences.core)
@@ -60,6 +61,8 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.media3.exoplayer)
+            implementation(libs.androidx.media3.ui.compose)
             implementation(libs.koin.android)
             implementation(libs.kotlinx.coroutines.android)
         }
