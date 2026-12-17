@@ -8,4 +8,17 @@
 
     <string name="designsystem_loading">Cargando</string>
     <string name="designsystem_back">Volver</string>
+
+    <string name="player_video_of">Vídeo de %1$s</string>
+    <string name="player_play">Reproducir</string>
+    <string name="player_pause">Pausar</string>
+    <string name="player_like">Me gusta</string>
+    <string name="player_comments">Comentarios</string>
+    <string name="player_save">Guardar</string>
+    <string name="player_share">Compartir</string>
+    <string name="player_open_profile">Ver el perfil de %1$s</string>
+    <string name="player_open_video">Abrir vídeo: %1$s</string>
+    <string name="player_following">Siguiendo</string>
+    <string name="player_followers">Seguidores</string>
+    <string name="player_likes">Me gusta</string>
 </resources>
