@@ -2,6 +2,7 @@ package com.composemediafeed.app
 
 import com.composemediafeed.core.data.dataModule
 import com.composemediafeed.core.data.platformDataModule
+import com.composemediafeed.feature.feed.FeedViewModel
 import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.viewModelOf
@@ -9,6 +10,7 @@ import org.koin.dsl.module
 
 private val viewModelModule = module {
     viewModelOf(::MainViewModel)
+    viewModelOf(::FeedViewModel)
 }
 
 /** Arranca la inyección de dependencias. Cada plataforma añade lo suyo en [configure]. */
