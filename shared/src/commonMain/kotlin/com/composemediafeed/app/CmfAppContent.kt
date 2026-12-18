@@ -19,9 +19,13 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.composemediafeed.core.designsystem.theme.CmfTheme
 import com.composemediafeed.core.navigation.CameraKey
+import com.composemediafeed.core.navigation.CreatorKey
+import com.composemediafeed.core.navigation.FriendsKey
 import com.composemediafeed.core.navigation.HomeKey
+import com.composemediafeed.core.navigation.Navigator
 import com.composemediafeed.core.navigation.VideoListKey
 import com.composemediafeed.core.navigation.rememberNavigationHost
+import com.composemediafeed.feature.feed.FeedScreen
 
 @Composable
 internal fun CmfAppContent(darkTheme: Boolean) {
@@ -40,7 +44,7 @@ internal fun CmfAppContent(darkTheme: Boolean) {
             },
         ) { padding ->
             NavDisplay(
-                entries = host.entries(appEntries()),
+                entries = host.entries(appEntries(navigator)),
                 onBack = { navigator.back() },
                 transitionSpec = { ScreenFade },
                 popTransitionSpec = { ScreenFade },
@@ -54,8 +58,15 @@ private val ScreenFade = fadeIn(tween(180)) togetherWith fadeOut(tween(180))
 
 private val NavKey.isImmersive: Boolean get() = this is HomeKey || this is VideoListKey || this is CameraKey
 
-private fun appEntries(): (NavKey) -> NavEntry<NavKey> = entryProvider(
+private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = entryProvider(
     // Destinos que todavía no tienen pantalla.
     fallback = { key -> NavEntry(key) { Box(Modifier.fillMaxSize()) } },
 ) {
+    entry<HomeKey> {
+        FeedScreen(
+            onOpenCreator = { navigator.navigate(CreatorKey(it)) },
+            onFindCreators = { navigator.navigate(FriendsKey) },
+            onOpenComments = {},
+        )
+    }
 }
