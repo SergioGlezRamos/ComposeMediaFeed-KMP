@@ -29,4 +29,16 @@
     <string name="feed_find_creators">Buscar creadores</string>
     <string name="feed_empty_title">No hay vídeos</string>
     <string name="feed_empty_body">Graba el primero desde el botón Crear.</string>
+
+    <plurals name="comments_title">
+        <item quantity="one">%1$d comentario</item>
+        <item quantity="many">%1$d comentarios</item>
+        <item quantity="other">%1$d comentarios</item>
+    </plurals>
+    <string name="comments_empty_title">Todavía no hay comentarios</string>
+    <string name="comments_empty_body">Escribe el primero.</string>
+    <string name="comments_placeholder">Añade un comentario</string>
+    <string name="comments_send">Enviar comentario</string>
+    <string name="comments_like">Me gusta el comentario</string>
+    <string name="comments_delete">Borrar comentario</string>
 </resources>

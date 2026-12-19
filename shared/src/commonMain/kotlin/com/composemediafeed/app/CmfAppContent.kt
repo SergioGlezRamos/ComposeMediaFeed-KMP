@@ -25,6 +25,7 @@ import com.composemediafeed.core.navigation.HomeKey
 import com.composemediafeed.core.navigation.Navigator
 import com.composemediafeed.core.navigation.VideoListKey
 import com.composemediafeed.core.navigation.rememberNavigationHost
+import com.composemediafeed.feature.comments.WithCommentsSheet
 import com.composemediafeed.feature.feed.FeedScreen
 
 @Composable
@@ -63,10 +64,12 @@ private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = ent
     fallback = { key -> NavEntry(key) { Box(Modifier.fillMaxSize()) } },
 ) {
     entry<HomeKey> {
-        FeedScreen(
-            onOpenCreator = { navigator.navigate(CreatorKey(it)) },
-            onFindCreators = { navigator.navigate(FriendsKey) },
-            onOpenComments = {},
-        )
+        WithCommentsSheet { openComments ->
+            FeedScreen(
+                onOpenCreator = { navigator.navigate(CreatorKey(it)) },
+                onFindCreators = { navigator.navigate(FriendsKey) },
+                onOpenComments = { openComments(it.id) },
+            )
+        }
     }
 }
