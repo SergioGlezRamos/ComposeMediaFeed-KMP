@@ -41,4 +41,10 @@
     <string name="comments_send">Enviar comentario</string>
     <string name="comments_like">Me gusta el comentario</string>
     <string name="comments_delete">Borrar comentario</string>
+
+    <string name="creator_follow">Seguir</string>
+    <string name="creator_unfollow">Dejar de seguir</string>
+    <string name="creator_back">Volver</string>
+    <string name="creator_not_found_title">Este perfil no existe</string>
+    <string name="creator_not_found_body">Puede que se haya eliminado.</string>
 </resources>
