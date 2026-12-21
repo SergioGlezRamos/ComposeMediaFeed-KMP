@@ -2,6 +2,7 @@ package com.composemediafeed.app
 
 import com.composemediafeed.core.data.dataModule
 import com.composemediafeed.core.data.platformDataModule
+import com.composemediafeed.feature.auth.SignInViewModel
 import com.composemediafeed.feature.comments.CommentsViewModel
 import com.composemediafeed.feature.creator.CreatorViewModel
 import com.composemediafeed.feature.creator.VideoListViewModel
@@ -15,6 +16,7 @@ import org.koin.dsl.module
 private val viewModelModule = module {
     viewModelOf(::MainViewModel)
     viewModelOf(::FeedViewModel)
+    viewModelOf(::SignInViewModel)
     viewModel { params -> CommentsViewModel(params.get(), get()) }
     viewModel { params -> CreatorViewModel(params.get(), get(), get()) }
     viewModel { params -> VideoListViewModel(params.get(), get(), get()) }
