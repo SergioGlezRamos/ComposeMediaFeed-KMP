@@ -50,6 +50,7 @@ kotlin {
             implementation(libs.lifecycle.runtime.compose)
             implementation(libs.lifecycle.viewmodel.navigation3)
             implementation(libs.navigation3.ui)
+            implementation(libs.navigationevent.compose)
             api(libs.koin.core)
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.coil.compose)
@@ -61,6 +62,10 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.camera.camera2)
+            implementation(libs.androidx.camera.compose)
+            implementation(libs.androidx.camera.lifecycle)
+            implementation(libs.androidx.camera.video)
             implementation(libs.androidx.media3.exoplayer)
             implementation(libs.androidx.media3.ui.compose)
             implementation(libs.koin.android)
