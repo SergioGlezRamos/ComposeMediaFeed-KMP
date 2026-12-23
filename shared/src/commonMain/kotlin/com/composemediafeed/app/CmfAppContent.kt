@@ -23,10 +23,12 @@ import com.composemediafeed.core.navigation.CreatorKey
 import com.composemediafeed.core.navigation.FriendsKey
 import com.composemediafeed.core.navigation.HomeKey
 import com.composemediafeed.core.navigation.Navigator
+import com.composemediafeed.core.navigation.ProfileKey
 import com.composemediafeed.core.navigation.SignInKey
 import com.composemediafeed.core.navigation.VideoListKey
 import com.composemediafeed.core.navigation.rememberNavigationHost
 import com.composemediafeed.feature.auth.SignInScreen
+import com.composemediafeed.feature.camera.CameraScreen
 import com.composemediafeed.feature.comments.WithCommentsSheet
 import com.composemediafeed.feature.creator.CreatorScreen
 import com.composemediafeed.feature.creator.VideoListScreen
@@ -81,6 +83,16 @@ private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = ent
             creatorId = key.creatorId,
             onBack = { navigator.back() },
             onOpenVideo = { navigator.navigate(VideoListKey(VideoListKey.Source.CREATOR, it.id, key.creatorId)) },
+        )
+    }
+    entry<CameraKey> {
+        CameraScreen(
+            onClose = { navigator.back() },
+            onPublished = {
+                navigator.back()
+                navigator.navigate(ProfileKey)
+            },
+            onSignIn = { navigator.navigate(SignInKey) },
         )
     }
     entry<SignInKey> { SignInScreen(onBack = { navigator.back() }, onSignedIn = { navigator.back() }) }
