@@ -22,6 +22,7 @@ import com.composemediafeed.core.navigation.CameraKey
 import com.composemediafeed.core.navigation.CreatorKey
 import com.composemediafeed.core.navigation.FriendsKey
 import com.composemediafeed.core.navigation.HomeKey
+import com.composemediafeed.core.navigation.InboxKey
 import com.composemediafeed.core.navigation.Navigator
 import com.composemediafeed.core.navigation.ProfileKey
 import com.composemediafeed.core.navigation.SignInKey
@@ -33,6 +34,8 @@ import com.composemediafeed.feature.comments.WithCommentsSheet
 import com.composemediafeed.feature.creator.CreatorScreen
 import com.composemediafeed.feature.creator.VideoListScreen
 import com.composemediafeed.feature.feed.FeedScreen
+import com.composemediafeed.feature.friends.FriendsScreen
+import com.composemediafeed.feature.inbox.InboxScreen
 
 @Composable
 internal fun CmfAppContent(darkTheme: Boolean) {
@@ -85,6 +88,8 @@ private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = ent
             onOpenVideo = { navigator.navigate(VideoListKey(VideoListKey.Source.CREATOR, it.id, key.creatorId)) },
         )
     }
+    entry<FriendsKey> { FriendsScreen(onOpenCreator = { navigator.navigate(CreatorKey(it)) }) }
+    entry<InboxKey> { InboxScreen(onOpenCreator = { navigator.navigate(CreatorKey(it)) }) }
     entry<CameraKey> {
         CameraScreen(
             onClose = { navigator.back() },
