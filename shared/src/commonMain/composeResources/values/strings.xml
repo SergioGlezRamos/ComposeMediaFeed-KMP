@@ -97,4 +97,28 @@
     <string name="inbox_follow_back">Seguir también</string>
     <string name="inbox_empty_title">No hay avisos</string>
     <string name="inbox_empty_body">Aquí verás quién te sigue y comenta tus vídeos.</string>
+
+    <string name="profile_title">Perfil</string>
+    <string name="profile_settings">Ajustes</string>
+    <string name="profile_published">Vídeos</string>
+    <string name="profile_saved">Guardados</string>
+    <string name="profile_liked">Me gusta</string>
+    <string name="profile_published_empty">Pulsa Crear para grabar tu primer vídeo.</string>
+    <string name="profile_saved_empty">Los vídeos que guardes aparecerán aquí.</string>
+    <string name="profile_liked_empty">Los vídeos que te gusten aparecerán aquí.</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Como el sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_playback">Reproducción</string>
+    <string name="settings_autoplay">Reproducir automáticamente</string>
+    <string name="settings_muted">Empezar sin sonido</string>
+    <string name="settings_account">Cuenta</string>
+    <string name="settings_sign_out">Cerrar sesión</string>
+    <string name="settings_sign_out_title">¿Cerrar sesión?</string>
+    <string name="settings_sign_out_body">Tus vídeos se quedan en este dispositivo y volverán a aparecer cuando entres de nuevo.</string>
+    <string name="settings_cancel">Cancelar</string>
+    <string name="settings_version">Versión %1$s</string>
 </resources>
