@@ -17,6 +17,7 @@ android {
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
@@ -38,9 +39,20 @@ android {
 }
 
 dependencies {
+    constraints {
+        // Espresso necesita versiones más nuevas que las que arrastra la app, y ambas deben coincidir.
+        implementation(libs.androidx.concurrent.futures)
+        implementation(libs.errorprone.annotations)
+    }
+
     implementation(projects.shared)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.compose.runtime)
     implementation(libs.koin.android)
+
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4.accessibility)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }
