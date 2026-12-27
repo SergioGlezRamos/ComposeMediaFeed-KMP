@@ -4,7 +4,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +17,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.composemediafeed.core.designsystem.theme.CmfTheme
+import com.composemediafeed.core.model.CURRENT_USER_ID
 import com.composemediafeed.core.navigation.CameraKey
 import com.composemediafeed.core.navigation.CreatorKey
 import com.composemediafeed.core.navigation.FriendsKey
@@ -25,9 +25,11 @@ import com.composemediafeed.core.navigation.HomeKey
 import com.composemediafeed.core.navigation.InboxKey
 import com.composemediafeed.core.navigation.Navigator
 import com.composemediafeed.core.navigation.ProfileKey
+import com.composemediafeed.core.navigation.SettingsKey
 import com.composemediafeed.core.navigation.SignInKey
 import com.composemediafeed.core.navigation.VideoListKey
 import com.composemediafeed.core.navigation.rememberNavigationHost
+import com.composemediafeed.feature.auth.SignInPrompt
 import com.composemediafeed.feature.auth.SignInScreen
 import com.composemediafeed.feature.camera.CameraScreen
 import com.composemediafeed.feature.comments.WithCommentsSheet
@@ -36,9 +38,12 @@ import com.composemediafeed.feature.creator.VideoListScreen
 import com.composemediafeed.feature.feed.FeedScreen
 import com.composemediafeed.feature.friends.FriendsScreen
 import com.composemediafeed.feature.inbox.InboxScreen
+import com.composemediafeed.feature.profile.ProfileScreen
+import com.composemediafeed.feature.profile.ProfileTab
+import com.composemediafeed.feature.settings.SettingsScreen
 
 @Composable
-internal fun CmfAppContent(darkTheme: Boolean) {
+internal fun CmfAppContent(darkTheme: Boolean, versionName: String) {
     val host = rememberNavigationHost(TabKeys)
     val navigator = host.navigator
     // Las pantallas de vídeo son siempre oscuras, sea cual sea el tema elegido.
@@ -54,7 +59,7 @@ internal fun CmfAppContent(darkTheme: Boolean) {
             },
         ) { padding ->
             NavDisplay(
-                entries = host.entries(appEntries(navigator)),
+                entries = host.entries(appEntries(navigator, versionName)),
                 onBack = { navigator.back() },
                 transitionSpec = { ScreenFade },
                 popTransitionSpec = { ScreenFade },
@@ -68,10 +73,7 @@ private val ScreenFade = fadeIn(tween(180)) togetherWith fadeOut(tween(180))
 
 private val NavKey.isImmersive: Boolean get() = this is HomeKey || this is VideoListKey || this is CameraKey
 
-private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = entryProvider(
-    // Destinos que todavía no tienen pantalla.
-    fallback = { key -> NavEntry(key) { Box(Modifier.fillMaxSize()) } },
-) {
+private fun appEntries(navigator: Navigator, versionName: String): (NavKey) -> NavEntry<NavKey> = entryProvider {
     entry<HomeKey> {
         WithCommentsSheet { openComments ->
             FeedScreen(
@@ -100,6 +102,14 @@ private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = ent
             onSignIn = { navigator.navigate(SignInKey) },
         )
     }
+    entry<ProfileKey> {
+        ProfileScreen(
+            onOpenSettings = { navigator.navigate(SettingsKey) },
+            onOpenVideo = { tab, video -> navigator.navigate(tab.videoListKey(video.id)) },
+            signedOut = { SignInPrompt(onSignIn = { navigator.navigate(SignInKey) }) },
+        )
+    }
+    entry<SettingsKey> { SettingsScreen(versionName, onBack = { navigator.back() }) }
     entry<SignInKey> { SignInScreen(onBack = { navigator.back() }, onSignedIn = { navigator.back() }) }
     entry<VideoListKey> { key ->
         WithCommentsSheet { openComments ->
@@ -111,4 +121,10 @@ private fun appEntries(navigator: Navigator): (NavKey) -> NavEntry<NavKey> = ent
             )
         }
     }
+}
+
+private fun ProfileTab.videoListKey(videoId: String) = when (this) {
+    ProfileTab.PUBLISHED -> VideoListKey(VideoListKey.Source.CREATOR, videoId, CURRENT_USER_ID)
+    ProfileTab.SAVED -> VideoListKey(VideoListKey.Source.SAVED, videoId)
+    ProfileTab.LIKED -> VideoListKey(VideoListKey.Source.LIKED, videoId)
 }

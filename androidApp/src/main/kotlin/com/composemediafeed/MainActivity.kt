@@ -18,6 +18,6 @@ class MainActivity : ComponentActivity() {
         // No se consulta desde la interfaz: mientras la splash está puesta, Compose no llega a pintarse.
         splash.setKeepOnScreenCondition { viewModel.themeMode.value == null }
         enableEdgeToEdge()
-        setContent { App() }
+        setContent { App(versionName = BuildConfig.VERSION_NAME) }
     }
 }

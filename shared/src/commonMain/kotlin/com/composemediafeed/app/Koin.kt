@@ -10,6 +10,8 @@ import com.composemediafeed.feature.creator.VideoListViewModel
 import com.composemediafeed.feature.feed.FeedViewModel
 import com.composemediafeed.feature.friends.FriendsViewModel
 import com.composemediafeed.feature.inbox.InboxViewModel
+import com.composemediafeed.feature.profile.ProfileViewModel
+import com.composemediafeed.feature.settings.SettingsViewModel
 import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.viewModel
@@ -21,6 +23,8 @@ private val viewModelModule = module {
     viewModelOf(::FeedViewModel)
     viewModelOf(::FriendsViewModel)
     viewModelOf(::InboxViewModel)
+    viewModelOf(::ProfileViewModel)
+    viewModelOf(::SettingsViewModel)
     viewModelOf(::SignInViewModel)
     viewModelOf(::ReviewViewModel)
     viewModel { params -> CommentsViewModel(params.get(), get()) }
