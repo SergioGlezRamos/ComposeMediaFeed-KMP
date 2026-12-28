@@ -9,11 +9,14 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /** Punto de entrada común. No pinta nada hasta conocer el tema elegido. */
 @Composable
-fun App() {
+fun App(versionName: String) {
     val viewModel = koinViewModel<MainViewModel>()
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val systemDark = isSystemInDarkTheme()
     themeMode?.let { mode ->
-        CmfAppContent(darkTheme = if (mode == ThemeMode.SYSTEM) systemDark else mode == ThemeMode.DARK)
+        CmfAppContent(
+            darkTheme = if (mode == ThemeMode.SYSTEM) systemDark else mode == ThemeMode.DARK,
+            versionName = versionName,
+        )
     }
 }
